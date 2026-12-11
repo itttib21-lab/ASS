@@ -1,5 +1,18 @@
 name: Build Windows installer
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/5556ba78-ass]
+    paths:
+      - 'installer/**'
+      - '.github/workflows/installer.yml'
+  pull_request:
+    paths:
+      - 'installer/**'
+      - '.github/workflows/installer.yml'
+
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: windows-latest
