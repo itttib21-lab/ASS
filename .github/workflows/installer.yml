@@ -1,0 +1,29 @@
+name: Build Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/5556ba78-ass]
+    paths:
+      - 'installer/**'
+      - '.github/workflows/installer.yml'
+  pull_request:
+    paths:
+      - 'installer/**'
+      - '.github/workflows/installer.yml'
+
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyinstaller==6.11.1
+      - run: python -m PyInstaller --onefile --windowed --name ASSHostPanelSetup installer/app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ASSHostPanelSetup-windows-x64
+          path: dist/ASSHostPanelSetup.exe

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GamePath Condition="'$(GamePath)' == ''">$(MSBuildThisFileDirectory)..\game</GamePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GamePath)\BepInEx\core\*.dll" />
+    <Reference Include="$(GamePath)\BepInEx\interop\*.dll" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GamePath)\BepInEx\interop\Mirror.dll')" Text="Run the game once with BepInEx 6 IL2CPP, then set /p:GamePath to its folder." />
+  </Target>
+</Project>
